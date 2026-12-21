@@ -11,9 +11,11 @@
     "preview": "vite preview --host 127.0.0.1 --port 4317",
     "check": "tsc --noEmit",
     "test": "node --import tsx --test tests/*.test.ts",
+    "test:yeonjang": "node --import tsx scripts/check-yeonjang.mjs",
     "test:live": "node --import tsx scripts/check-live.mjs"
   },
   "dependencies": {
+    "@giwa-io/core": "0.1.0",
     "@zkproofport-app/sdk": "0.4.2",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
@@ -23,7 +25,8 @@
     "react": "19.2.6",
     "react-dom": "19.2.6",
     "sonner": "^2.0.8",
-    "tailwind-merge": "3.6.0"
+    "tailwind-merge": "3.6.0",
+    "viem": "2.58.10"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.2.1",

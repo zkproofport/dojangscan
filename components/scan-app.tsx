@@ -10,6 +10,7 @@ import {
   Search,
   Wallet,
   Fingerprint,
+  SquareTerminal,
   Layers,
   ShieldCheck,
   RefreshCw,
@@ -42,6 +43,7 @@ import { codeParams, readCodeFilters } from "@/lib/code-records";
 import { DojangWordmark, DojangLogo } from "./dojang-logo";
 import { ZkProofportLogo } from "./zkproofport-logo";
 const OperatorHub = lazy(() => import("./operator-hub"));
+const YeonjangPlayground = lazy(() => import("./yeonjang-playground"));
 const ProofStudio = lazy(() => import("./proof-studio"));
 const BrandKit = lazy(() => import("./brand-kit"));
 const LearningGuide = lazy(() => import("./learning-guide"));
@@ -52,6 +54,7 @@ const nav = [
   { id: "codes", label: "사용처별 조회", icon: Fingerprint },
   { id: "issuers", label: "발행자·관리자", icon: ShieldCheck },
   { id: "wallet", label: "내 도장", icon: Wallet },
+  { id: "playground", label: "Yeonjang Playground", icon: SquareTerminal },
   { id: "lab", label: "Proof Studio", icon: ZkProofportLogo },
 ];
 type WalletData = ScanData & { address: string; verifiedBy: Issuer[] };
@@ -75,6 +78,19 @@ export default function ScanApp() {
     trackSection(view);
     trackedSection.current = view;
   }, [view]);
+  useEffect(() => {
+    if (view !== "playground") return;
+    const menu = document.querySelector(".topbar nav");
+    const selected = menu?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!menu || !selected) return;
+    const reveal = () => {
+      if (menu.scrollWidth > menu.clientWidth)
+        menu.scrollLeft = selected.offsetLeft - (menu.clientWidth - selected.offsetWidth) / 2;
+    };
+    reveal();
+    window.addEventListener("resize", reveal);
+    return () => window.removeEventListener("resize", reveal);
+  }, [view, language]);
   const [issuerAddress, setIssuerAddress] = useState("");
   const [data, setData] = useState<ScanData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -129,7 +145,7 @@ export default function ScanApp() {
     setDetail(null);
     clearSchema();
     updateURL({ view: v });
-    if (v !== "codes" && !data && !loading) void refresh();
+    if (v !== "codes" && v !== "playground" && !data && !loading) void refresh();
   }
   function openIssuer(address: string) {
     navigate("issuer");
@@ -348,7 +364,7 @@ export default function ScanApp() {
     let live = true;
     const q = new URLSearchParams(window.location.search);
     const v = q.get("view");
-    if (v === "codes") setLoading(false);
+    if (v === "codes" || v === "playground") setLoading(false);
     else
       void getData<ScanData>("overview")
         .then((d) => {
@@ -372,8 +388,8 @@ export default function ScanApp() {
     )
       setView(v);
     const query =
-      q.get("uid") ?? q.get("schema") ?? q.get("address") ?? q.get("tx");
-    if (q.get("issuer")) openIssuer(q.get("issuer")!);
+      v === "playground" ? null : q.get("uid") ?? q.get("schema") ?? q.get("address") ?? q.get("tx");
+    if (v !== "playground" && q.get("issuer")) openIssuer(q.get("issuer")!);
     if (query) {
       setSearch(query);
       if (v === "codes" && q.get("uid")) {
@@ -488,6 +504,12 @@ export default function ScanApp() {
         "주소만 입력해 공개된 기록을 확인하세요. 지갑 연결은 선택입니다.",
       ),
     },
+    playground: {
+      title: "Yeonjang Playground",
+      text: language === "ko"
+        ? "GIWA 공식 SDK로 도장을 조회해 보세요. 지갑 연결이나 가스비는 필요 없습니다."
+        : "Query attestations with the official GIWA SDK and copy the code. No wallet or gas required.",
+    },
     lab: {
       title: "Proof Studio",
       text: tr(
@@ -529,6 +551,7 @@ export default function ScanApp() {
             <button
               className={
                 "nav-link " +
+                (n.id === "playground" ? "yeonjang-menu " : "") +
                 (view === n.id || (view === "issuer" && n.id === "issuers")
                   ? "active"
                   : "")
@@ -625,11 +648,13 @@ export default function ScanApp() {
         </section>
         {loading &&
           view !== "codes" &&
+          view !== "playground" &&
           view !== "lab" &&
           view !== "guide" &&
           view !== "brand" && <ChainLoading />}
         {error &&
           view !== "codes" &&
+          view !== "playground" &&
           view !== "lab" &&
           view !== "guide" &&
           view !== "brand" && (
@@ -647,7 +672,8 @@ export default function ScanApp() {
               </button>
             </div>
           )}
-        {view !== "lab" &&
+        {view !== "playground" &&
+          view !== "lab" &&
           view !== "codes" &&
           view !== "guide" &&
           view !== "brand" &&
@@ -1129,6 +1155,7 @@ export default function ScanApp() {
         <Suspense
           fallback={<Empty title={tr("화면을 준비하고 있습니다.")} loading />}
         >
+          {view === "playground" && <YeonjangPlayground />}
           {view === "lab" && (
             <ProofStudio
               initialAddress={studioAddress || walletInput}
@@ -1150,7 +1177,7 @@ export default function ScanApp() {
             />
           )}
         </Suspense>
-        {view !== "brand" && !!data?.warnings.length && (
+        {view !== "playground" && view !== "brand" && !!data?.warnings.length && (
           <details className="data-notes">
             <summary>
               {tr("데이터 조회 안내 ·")}

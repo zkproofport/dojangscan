@@ -1,3 +1,4 @@
+import { TryYeonjang } from "./try-yeonjang";
 import { isAddress } from "ethers";
 import { issuerMetadata } from "@/lib/issuer-metadata";
 import { lazy, Suspense, useState } from "react";
@@ -118,9 +119,10 @@ export default function OperatorHub({
         {role !== "console" && (
           <div className="operator-toolbar">
             <div>
-              <h2>
-                {tr(role === "issuer" ? "현재 등록 발행자" : "관리 권한")}
-              </h2>
+              <div className="operator-title">
+                <h2>{tr(role === "issuer" ? "현재 등록 발행자" : "관리 권한")}</h2>
+                {role === "issuer" && !manage && <TryYeonjang />}
+              </div>
               <p>
                 {tr(
                   role === "issuer"

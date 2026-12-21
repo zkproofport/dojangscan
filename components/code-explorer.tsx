@@ -1,3 +1,4 @@
+import { TryYeonjang } from "./try-yeonjang";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { codeHistory } from "@/lib/scan-data";
@@ -623,6 +624,7 @@ export default function CodeExplorer({
                               >
                                 {tr("현재 상태 다시 확인")}
                               </button>
+                              <TryYeonjang record={a} />
                             </div>
                           </td>
                         </tr>

@@ -1,3 +1,4 @@
+import { TryYeonjang } from "./try-yeonjang";
 import { issuerMetadata } from "@/lib/issuer-metadata";
 import { tr } from "@/lib/i18n";
 import { formatDateTime } from "@/lib/date-time";
@@ -94,10 +95,12 @@ export default function ScanDetail({
   >(record);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(!!record);
+  const [raw, setRaw] = useState(false);
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     let ignore = false;
     setLive(record);
+    setRaw(false);
     setError("");
     if (record) {
       setBusy(true);
@@ -290,6 +293,7 @@ export default function ScanDetail({
                 <Status value={a.status} />
                 <IssuerStamp kind={a.issuerClass} />
                 {busy && <RefreshCw size={14} className="spinning" />}
+                <TryYeonjang record={a} raw={raw} />
               </div>
               <p className="record-statement">{tr(describeRecord(a))}</p>
               {a.dojang && a.schemaName === "Verified Code" && (
@@ -300,7 +304,7 @@ export default function ScanDetail({
                 </p>
               )}
 
-              <Tabs defaultValue="read">
+              <Tabs key={a.uid} defaultValue="read" onValueChange={(tab) => setRaw(tab === "raw")}>
                 <TabsList variant="line">
                   <TabsTrigger value="read">{tr("도장 내용")}</TabsTrigger>
                   <TabsTrigger value="verify">

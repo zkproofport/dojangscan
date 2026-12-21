@@ -2409,3 +2409,38 @@ a {
   .footprint-architecture > div { min-height: 100px; }
   .footprint-footer button { width: 100%; justify-content: center; }
 }
+
+.try-yeonjang.text-button {
+  color: var(--purple);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.try-yeonjang:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.detail-status .try-yeonjang {
+  margin-left: auto;
+}
+.operator-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+.code-row-actions {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+@media (min-width: 901px) {
+  .app .nav-link.yeonjang-menu {
+    font-size: 13px;
+    gap: 8px;
+    padding-inline: 10px;
+    text-align: left;
+    white-space: normal;
+  }
+  .app .yeonjang-menu svg {
+    flex-shrink: 0;
+  }
+}

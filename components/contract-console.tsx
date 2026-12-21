@@ -74,7 +74,7 @@ export default function ContractConsole({
             <h3>{tr("Contract Console")}</h3>
             <p>
               {tr(
-                "실제 GIWA Sepolia 컨트랙트를 호출합니다. 발행자·관리자 화면에 없는 함수는 여기서 실행할 수 있습니다.",
+                "ABI에서 함수를 선택해 GIWA Sepolia 컨트랙트를 직접 호출합니다.",
               )}
             </p>
             <label className="input-label">

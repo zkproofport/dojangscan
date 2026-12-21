@@ -1,0 +1,378 @@
+.app[data-view="playground"] main {
+  padding-top: 0;
+}
+.app[data-view="playground"] .intro.compact {
+  padding: 40px 0 16px;
+}
+.yp {
+  --yp-line: var(--product-line, var(--line));
+  --yp-panel: var(--product-surface, var(--surface));
+  --yp-accent: var(--product-coral, var(--accent));
+  --yp-muted: var(--product-muted, var(--muted));
+  --yp-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --yp-green: #137051;
+  --yp-blue: #3157aa;
+  font-size: 14px;
+  margin-bottom: 48px;
+}
+:root[data-theme="dark"] .yp {
+  --yp-green: #7eddb2;
+  --yp-blue: #a7bfff;
+}
+.yp :is(button, a, select) {
+  cursor: pointer;
+}
+.yp
+  :where(
+    button,
+    a,
+    h2,
+    .yp-links,
+    .yp-bar,
+    .yp-label,
+    .yp-tabs,
+    .yp-issuers,
+    .yp-status,
+    .yp-go > div,
+    .yp-setup > div,
+    .yp-next
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.yp :is(button, a) {
+  color: inherit;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.yp button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+.yp p,
+.yp-links,
+.yp-go,
+.yp-next,
+.yp-status {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--yp-muted);
+  margin: 0;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.yp .yp-links {
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.yp-links > span {
+  margin-right: auto;
+}
+.yp-links strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.yp .yp-links a {
+  gap: 4px;
+}
+.yp a:hover,
+.yp .yp-next a {
+  color: var(--yp-accent);
+}
+.yp-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(350px, 2fr) minmax(0, 3fr);
+  grid-template-areas: "form code" "output output";
+}
+.yp-panel {
+  min-width: 0;
+  border-radius: 16px;
+  background: var(--yp-panel);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--yp-line);
+}
+.yp .yp-bar {
+  padding: 0 21px;
+  min-height: 54px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--yp-line);
+  flex-wrap: wrap;
+}
+.yp h2 {
+  font-size: 15px;
+  font-weight: 650;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+.yp .yp-tool {
+  font-size: 13px;
+  color: var(--yp-muted);
+  min-height: 36px;
+  padding: 0 2px;
+}
+.yp .yp-tool:hover:enabled {
+  color: var(--yp-accent);
+}
+.yp-form,
+.yp-body,
+.yp-code {
+  display: flex;
+  flex-direction: column;
+}
+.yp-form {
+  grid-area: form;
+}
+.yp-body {
+  flex: 1;
+  padding: 20px 22px 22px;
+}
+.yp-picker {
+  position: relative;
+  margin-bottom: 10px;
+}
+.yp-picker svg {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.yp input:not(:focus) {
+  text-overflow: ellipsis;
+}
+.yp :is(select, input) {
+  display: block;
+  width: 100%;
+  height: 42px;
+  border-radius: 8px;
+  padding: 0 11px;
+  background: var(--product-raised, var(--surface));
+  color: var(--ink);
+  border: 1px solid var(--yp-line);
+  font: 13px var(--yp-mono);
+  letter-spacing: -0.03em;
+}
+.yp select {
+  appearance: none;
+  font-weight: 600;
+  padding-right: 30px;
+  text-overflow: ellipsis;
+  background: color-mix(in srgb, var(--yp-line) 26%, var(--yp-panel));
+}
+.yp :is(input, select):focus {
+  outline: 2px solid var(--yp-accent);
+  outline-offset: 1px;
+}
+.yp-field {
+  margin-top: 16px;
+}
+.yp .yp-label {
+  margin-bottom: 6px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-weight: 600;
+  font-size: 13px;
+}
+.yp .yp-issuers {
+  gap: 4px;
+}
+.yp-issuers button {
+  font-size: 12px;
+  padding: 4px 7px;
+  color: var(--yp-muted);
+  border-radius: 6px;
+}
+.yp-issuers button:is([aria-pressed="true"], :hover) {
+  background: color-mix(in srgb, var(--yp-accent) 10%, transparent);
+  color: var(--yp-accent);
+}
+.yp input[aria-invalid="true"] {
+  border-color: var(--yp-accent);
+}
+.yp .yp-go {
+  margin-top: auto;
+  padding-top: 20px;
+}
+.yp .yp-go > div {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.yp .yp-go p {
+  margin-bottom: 12px;
+}
+.yp .yp-run {
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 42px;
+  min-width: 103px;
+  border-radius: 9px;
+  background: #b84536;
+  color: white;
+}
+.yp .yp-run:hover:enabled {
+  background: #993627;
+}
+.yp .yp-tip {
+  margin-top: 24px;
+}
+.yp-code {
+  grid-area: code;
+}
+.yp .yp-tabs {
+  gap: 22px;
+}
+.yp-tabs button {
+  font-size: 14px;
+  color: var(--yp-muted);
+  height: 53px;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.yp-tabs button[aria-pressed="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--yp-accent);
+  font-weight: 650;
+}
+.yp pre,
+.yp code {
+  font: 13px/1.6 var(--yp-mono);
+  letter-spacing: -0.015em;
+}
+.yp pre {
+  padding: 18px 22px;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 430px;
+  overflow: auto;
+  tab-size: 2;
+}
+.yp .yp-source {
+  flex: 1;
+  background: color-mix(in srgb, var(--yp-line) 13%, var(--yp-panel));
+}
+.yp-string,
+.yp-status :is(.yp-success, .yp-verified) {
+  color: var(--yp-green);
+}
+.yp-keyword {
+  color: var(--yp-blue);
+}
+.yp .yp-setup {
+  margin-top: auto;
+  padding: 14px 22px;
+  border-top: 1px solid var(--yp-line);
+  overflow-wrap: anywhere;
+}
+.yp .yp-setup p {
+  margin-top: 5px;
+  font-size: 12px;
+}
+.yp-setup code {
+  font-size: 12px;
+}
+.yp-setup svg {
+  flex-shrink: 0;
+}
+.yp-output {
+  grid-area: output;
+}
+.yp .yp-status {
+  gap: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.yp .yp-placeholder {
+  padding: 21px 22px;
+  font-size: 14px;
+}
+.yp .yp-next {
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+.yp .yp-error,
+.yp-status strong {
+  color: var(--yp-accent);
+}
+.yp-field .yp-error {
+  display: block;
+  font-size: 12px;
+  margin-top: 5px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .yp-spin {
+    animation: yp-spin 1s linear infinite;
+  }
+  @keyframes yp-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+@container workspace (max-width:780px) {
+  .yp-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "form" "output" "code";
+    gap: 14px;
+  }
+  .yp .yp-links > span {
+    flex-basis: 100%;
+  }
+  .yp .yp-bar {
+    padding: 0 16px;
+  }
+  .yp .yp-body,
+  .yp pre,
+  .yp .yp-placeholder,
+  .yp .yp-setup {
+    padding: 16px;
+  }
+  .yp select {
+    font-size: 12px;
+  }
+  .yp .yp-tabs {
+    gap: 12px;
+  }
+  .yp .yp-tabs button {
+    font-size: 13px;
+  }
+  .yp .yp-tool {
+    font-size: 12px;
+  }
+  .yp .yp-source {
+    flex: auto;
+    max-height: none;
+  }
+}
+@container workspace (max-width:315px) {
+  .yp .yp-run {
+    width: 100%;
+  }
+  .yp .yp-bar {
+    padding: 0 12px;
+  }
+  .yp .yp-tabs {
+    gap: 9px;
+  }
+  .yp .yp-tool {
+    gap: 4px;
+  }
+}
+@media (max-width: 540px) {
+  .app[data-view="playground"] .intro.compact {
+    padding-top: 24px;
+  }
+  .app[data-view="playground"] .intro.compact h1 {
+    font-size: clamp(24px, 7vw, 30px);
+  }
+  .yp .yp-links {
+    margin-bottom: 16px;
+  }
+  .yp pre,
+  .yp pre code {
+    font-size: 12px;
+  }
+}
